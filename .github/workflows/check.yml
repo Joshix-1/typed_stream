@@ -139,9 +139,6 @@ jobs:
   ty-skipping-tests:
     name: ty (without tests)
     runs-on: ubuntu-latest
-    timeout-minutes: 5
-    permissions:
-      contents: read
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
@@ -158,6 +155,31 @@ jobs:
           do
             ty check --python-version $version typed_stream examples
           done
+
+  zuban:
+    name: zuban
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version:
+          - "3.10"
+          - "3.12"
+          - "3.14"
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+      - name: Setup Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install requirements
+        run: grep -E "^(zuban|typing-extensions)" requirements-dev.txt | xargs pip install
+      - name: Run zuban
+        run: zuban mypy --python-version  ${{ matrix.python-version }}
 
   ty:
     name: ty
