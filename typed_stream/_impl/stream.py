@@ -425,59 +425,6 @@ class Stream(stream_abc.StreamABC[Iterable[T], T], Iterable[T]):
 
     @typing.overload
     def collect(  # noqa: D102
-        self,
-        fun: Callable[[Iterable[T]], streamable.StreamableSequence[T]],
-        /,
-    ) -> streamable.StreamableSequence[T]: ...
-
-    @typing.overload
-    def collect(  # noqa: D102
-        self,
-        fun: type[collections.Counter[T]],
-        /,
-    ) -> collections.Counter[T]: ...
-
-    @typing.overload
-    def collect(  # noqa: D102
-        self, fun: Callable[[Iterable[T]], tuple[T, ...]], /  # noqa: W504
-    ) -> tuple[T, ...]: ...
-
-    @typing.overload
-    def collect(  # noqa: D102
-        self, fun: Callable[[Iterable[T]], list[T]], /  # noqa: W504
-    ) -> list[T]: ...
-
-    @typing.overload
-    def collect(  # noqa: D102
-        self: Stream[SA], fun: Callable[[Iterable[SA]], SA], /  # noqa: W504
-    ) -> SA: ...
-
-    @typing.overload
-    def collect(  # noqa: D102
-        self, fun: Callable[[Iterable[T]], set[T]], /  # noqa: W504
-    ) -> set[T]: ...
-
-    @typing.overload
-    def collect(  # noqa: D102
-        self, fun: Callable[[Iterable[T]], frozenset[T]], /  # noqa: W504
-    ) -> frozenset[T]: ...
-
-    @typing.overload
-    def collect(  # noqa: D102
-        self: Stream[tuple[K, V]],
-        fun: Callable[[Iterable[tuple[K, V]]], dict[K, V]],
-        /,
-    ) -> dict[K, V]: ...
-
-    @typing.overload
-    def collect(  # noqa: D102
-        self: Stream[tuple[K, V]],
-        fun: Callable[[Iterable[tuple[K, V]]], Mapping[K, V]],
-        /,
-    ) -> Mapping[K, V]: ...
-
-    @typing.overload
-    def collect(  # noqa: D102
         self, fun: Callable[[Iterable[T]], K], /  # noqa: W504
     ) -> K: ...
 
