@@ -10,9 +10,11 @@ from types import EllipsisType
 from typing import AnyStr, Literal
 
 from ._lazy_file_iterators import (
-    LazyFileIterator,
+    LazyFileIteratorBytes,
     LazyFileIteratorRemovingEndsBytes,
     LazyFileIteratorRemovingEndsStr,
+    LazyFileIteratorStr,
+    _LazyFileIteratorABC,
 )
 from ._types import PathLikeType
 from ._typing import override
@@ -27,7 +29,7 @@ __all__: tuple[Literal["BinaryFileStream"], Literal["FileStream"]] = (
 class FileStreamBase(Stream[AnyStr]):
     """ABC for file streams."""
 
-    _file_iterator: None | LazyFileIterator[AnyStr]
+    _file_iterator: None | _LazyFileIteratorABC[AnyStr]
     __slots__ = ("_file_iterator",)
 
     def _close_source(self) -> None:
@@ -37,24 +39,13 @@ class FileStreamBase(Stream[AnyStr]):
         self._file_iterator.close()
         self._file_iterator = None
 
-    @override
-    def _get_args(self) -> tuple[object, ...]:
-        """Return the args used to initializing self."""
-        if not self._file_iterator:
-            return (...,)
-
-        return (
-            self._file_iterator.path,
-            self._file_iterator.encoding,
-            # pylint: disable=unidiomatic-typecheck
-            type(self._file_iterator) is LazyFileIterator,
-        )
-
 
 class FileStream(FileStreamBase[str]):
     """Lazily iterate over a file."""
 
     __slots__ = ()
+
+    _file_iterator: None | LazyFileIteratorStr
 
     def __init__(
         self,
@@ -72,16 +63,30 @@ class FileStream(FileStreamBase[str]):
             return
 
         self._file_iterator = (
-            LazyFileIterator(data, encoding=encoding)
+            LazyFileIteratorStr(data, encoding=encoding)
             if keep_line_ends
             else LazyFileIteratorRemovingEndsStr(data, encoding=encoding)
         )
         super().__init__(self._file_iterator, self._close_source)
 
+    @override
+    def _get_args(self) -> tuple[object, ...]:
+        """Return the args used to initializing self."""
+        if not self._file_iterator:
+            return (...,)
+
+        return (
+            self._file_iterator.path,
+            self._file_iterator.encoding,
+            not isinstance(
+                self._file_iterator, LazyFileIteratorRemovingEndsStr
+            ),
+        )
+
     @classmethod
     @override
     def _module(cls) -> str:
-        if cls == FileStream:
+        if cls is FileStream:
             return "typed_stream"
         return cls.__module__
 
@@ -106,15 +111,28 @@ class BinaryFileStream(FileStreamBase[bytes]):
             return
 
         self._file_iterator = (
-            LazyFileIterator(data)
+            LazyFileIteratorBytes(data)
             if keep_line_ends
             else LazyFileIteratorRemovingEndsBytes(data)
         )
         super().__init__(self._file_iterator, self._close_source)
 
+    @override
+    def _get_args(self) -> tuple[object, ...]:
+        """Return the args used to initializing self."""
+        if not self._file_iterator:
+            return (...,)
+
+        return (
+            self._file_iterator.path,
+            not isinstance(
+                self._file_iterator, LazyFileIteratorRemovingEndsBytes
+            ),
+        )
+
     @classmethod
     @override
     def _module(cls) -> str:
-        if cls == BinaryFileStream:
+        if cls is BinaryFileStream:
             return "typed_stream"
         return cls.__module__
