@@ -43,7 +43,7 @@ SC = typing.TypeVar("SC", bound="_types.SupportsComparison")
 Tvt = TypeVarTuple("Tvt")
 
 
-class Stream(stream_abc.StreamABC[T], Iterable[T]):
+class Stream(stream_abc.StreamABC[Iterable[T], T], Iterable[T]):
     """Typed Stream class for easier handling of iterables.
 
     It is not recommended to store Stream instances in variables,
@@ -51,8 +51,6 @@ class Stream(stream_abc.StreamABC[T], Iterable[T]):
     """
 
     __slots__ = ()
-
-    _data: Iterable[T]
 
     def __init__(
         self,

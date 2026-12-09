@@ -18,13 +18,14 @@ from ._typing import Self, override
 __all__ = ("StreamABC",)
 
 T = TypeVar("T", bound=object)
+TData = TypeVar("TData", bound=AsyncIterable[object] | Iterable[object])
 V = TypeVar("V")
 
 
-class StreamABC(Generic[T], Closeable, PrettyRepr, abc.ABC):
+class StreamABC(Generic[TData, T], Closeable, PrettyRepr, abc.ABC):
     """ABC for Streams."""
 
-    __data: AsyncIterable[T] | Iterable[T] | None
+    __data: TData | None
     _close_source_callable: None | Callable[[], None]
 
     __slots__ = ("__data", "_close_source_callable")
@@ -33,7 +34,7 @@ class StreamABC(Generic[T], Closeable, PrettyRepr, abc.ABC):
 
     def __init__(
         self,
-        data: AsyncIterable[T] | Iterable[T] | EllipsisType,
+        data: TData | EllipsisType,
         close_source_callable: Callable[[], None] | None = None,
     ) -> None:
         """Initialize self."""
@@ -41,7 +42,7 @@ class StreamABC(Generic[T], Closeable, PrettyRepr, abc.ABC):
         self._close_source_callable = close_source_callable
 
     @property
-    def _data(self) -> AsyncIterable[T] | Iterable[T]:
+    def _data(self) -> TData:
         """Return the internal iterator.
 
         >>> from typed_stream import Stream
@@ -64,7 +65,7 @@ class StreamABC(Generic[T], Closeable, PrettyRepr, abc.ABC):
         return self.__data
 
     @_data.setter
-    def _data(self, value: AsyncIterable[T] | Iterable[T]) -> None:
+    def _data(self, value: TData) -> None:
         """Set the internal iterator."""
         self.__data = value
 
