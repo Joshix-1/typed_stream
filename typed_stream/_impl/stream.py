@@ -24,7 +24,7 @@ from ._default_value import DefaultValueType as _DefaultValueType
 from ._typing import Self, TypeVarTuple, Unpack, override
 from ._utils import map_with_additional_args
 
-# pylint: disable=too-many-lines
+# pylint: disable=too-many-lines, attribute-defined-outside-init
 __all__: tuple[typing.Literal["Stream"]] = ("Stream",)
 
 if typing.TYPE_CHECKING:
