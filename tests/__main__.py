@@ -20,7 +20,7 @@ from numbers import Number, Real
 from operator import add
 from pathlib import Path
 from types import EllipsisType
-from typing import Any
+from typing import Any, Literal
 
 from typed_stream import (
     BinaryFileStream,
@@ -579,18 +579,43 @@ assert not assert_type(Stream([1]).limit(0).first(default=None), None | int)
 assert assert_type(Stream([1, 2, 3]).min(default=None), None | int) == 1
 assert not assert_type(Stream([1]).limit(0).min(default=None), None | int)
 
-default_string: str = "Non" + str(1e100)[1]
-assert assert_type(Stream([1, 2, 3]).max(default=default_string), str | int) == 3
+default_string: Literal["None"] = "None"
 assert (
-    assert_type(Stream([1]).limit(0).max(default=default_string), str | int) == "None"
+    assert_type(
+        Stream([1, 2, 3]).max(default=default_string), Literal["None"] | int
+    )
+    == 3
 )
-assert assert_type(Stream([1, 2, 3]).first(default=default_string), str | int) == 1
 assert (
-    assert_type(Stream([1]).limit(0).first(default=default_string), str | int) == "None"
+    assert_type(
+        Stream([1]).limit(0).max(default=default_string), Literal["None"] | int
+    )
+    == "None"
 )
-assert assert_type(Stream([1, 2, 3]).min(default=default_string), str | int) == 1
 assert (
-    assert_type(Stream([1]).limit(0).min(default=default_string), str | int) == "None"
+    assert_type(
+        Stream([1, 2, 3]).first(default=default_string), Literal["None"] | int
+    )
+    == 1
+)
+assert (
+    assert_type(
+        Stream([1]).limit(0).first(default=default_string),
+        Literal["None"] | int,
+    )
+    == "None"
+)
+assert (
+    assert_type(
+        Stream([1, 2, 3]).min(default=default_string), Literal["None"] | int
+    )
+    == 1
+)
+assert (
+    assert_type(
+        Stream([1]).limit(0).min(default=default_string), Literal["None"] | int
+    )
+    == "None"
 )
 
 assert Stream((1,)).drop(100).reduce(add, 1) == 1
