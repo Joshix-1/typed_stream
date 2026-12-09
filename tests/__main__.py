@@ -581,21 +581,14 @@ assert not assert_type(Stream([1]).limit(0).min(default=None), None | int)
 
 NONE: Literal["None"] = "None"
 assert (
-    assert_type(
-        Stream([1, 2, 3]).max(default=NONE), Literal["None"] | int
-    )
-    == 3
+    assert_type(Stream([1, 2, 3]).max(default=NONE), Literal["None"] | int) == 3
 )
 assert (
-    assert_type(
-        Stream([1]).limit(0).max(default=NONE), Literal["None"] | int
-    )
+    assert_type(Stream([1]).limit(0).max(default=NONE), Literal["None"] | int)
     == "None"
 )
 assert (
-    assert_type(
-        Stream([1, 2, 3]).first(default=NONE), Literal["None"] | int
-    )
+    assert_type(Stream([1, 2, 3]).first(default=NONE), Literal["None"] | int)
     == 1
 )
 assert (
@@ -606,15 +599,10 @@ assert (
     == "None"
 )
 assert (
-    assert_type(
-        Stream([1, 2, 3]).min(default=NONE), Literal["None"] | int
-    )
-    == 1
+    assert_type(Stream([1, 2, 3]).min(default=NONE), Literal["None"] | int) == 1
 )
 assert (
-    assert_type(
-        Stream([1]).limit(0).min(default=NONE), Literal["None"] | int
-    )
+    assert_type(Stream([1]).limit(0).min(default=NONE), Literal["None"] | int)
     == "None"
 )
 
