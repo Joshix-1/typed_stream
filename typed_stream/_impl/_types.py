@@ -40,7 +40,7 @@ class TypeGuardingCallable(Protocol[T_co, V_contra]):
     """A class representing a function that type guards."""
 
     @abstractmethod
-    def __call__(self, value: V_contra) -> TypeGuard[T_co]:
+    def __call__(self, value: V_contra, /) -> TypeGuard[T_co]:
         """Return True if value isinstance of T_co."""
 
 
@@ -60,7 +60,7 @@ class SupportsLessThan(Protocol):
     """A class that supports comparison with less than."""
 
     @abstractmethod
-    def __lt__(self: T, other: T) -> bool:
+    def __lt__(self: T, other: T, /) -> bool:
         """Compare to another instance of the same type."""
 
 
@@ -68,7 +68,7 @@ class SupportsGreaterThan(Protocol):
     """A class that supports comparison with less than."""
 
     @abstractmethod
-    def __gt__(self: T, other: T) -> bool:
+    def __gt__(self: T, other: T, /) -> bool:
         """Compare to another instance of the same type."""
 
 
@@ -79,7 +79,7 @@ class SupportsAdd(Protocol):
     """A class that supports addition."""
 
     @abstractmethod
-    def __add__(self: T, other: T) -> T:
+    def __add__(self: T, other: T, /) -> T:
         """Add another instance of the same type to self."""
 
 
