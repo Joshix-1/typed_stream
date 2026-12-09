@@ -62,7 +62,7 @@ class Stream(stream_abc.StreamABC[Iterable[T], T], Iterable[T]):
         To create a finished Stream do Stream(...).
         """
         super().__init__(
-            ... if isinstance(data, EllipsisType) else data,
+            data,
             close_source_callable,
         )
 
