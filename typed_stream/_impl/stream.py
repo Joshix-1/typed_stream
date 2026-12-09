@@ -42,8 +42,6 @@ SC = typing.TypeVar("SC", bound="_types.SupportsComparison")
 
 Tvt = TypeVarTuple("Tvt")
 
-add: Callable[[SA, SA], SA] = operator.add
-
 
 class Stream(stream_abc.StreamABC[T], Iterable[T]):
     """Typed Stream class for easier handling of iterables.
@@ -1159,7 +1157,7 @@ class Stream(stream_abc.StreamABC[T], Iterable[T]):
         >>> Stream(([1], [2], [3])).sum()
         [1, 2, 3]
         """
-        return self.reduce(add)
+        return self.reduce(operator.add)
 
     def tail(self, c: int, /) -> streamable.StreamableSequence[T]:
         """Return a Sequence with the last count items.
