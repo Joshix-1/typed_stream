@@ -463,14 +463,14 @@ class Stream(stream_abc.StreamABC[Iterable[T], T], Iterable[T]):
             return self._finish(Stream(executor.map(fun, self._data)))
 
     @typing.overload
-    def conditional_map(
+    def conditional_map(  # noqa: D102
         self,
         condition: Callable[[T], object],
         if_true: Callable[[T], U],
     ) -> Stream[U]: ...
 
     @typing.overload
-    def conditional_map(
+    def conditional_map(  # noqa: D102
         self,
         condition: Callable[[T], object],
         if_true: Callable[[T], U],

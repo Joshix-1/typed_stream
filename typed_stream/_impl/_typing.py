@@ -30,7 +30,7 @@ if typing.TYPE_CHECKING:  # noqa: C901  # pragma: no cover
     if sys.version_info < (3, 18):
         from typing import AnyStr
     else:
-        AnyStr = TypeVar("AnyStr", str, bytes)
+        AnyStr = typing.TypeVar("AnyStr", str, bytes)
 
 else:
 
