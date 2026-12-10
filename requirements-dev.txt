@@ -1,5 +1,5 @@
 # building
-build==1.6.0
+build==1.6.1
 
 # formatting and fixing
 autoflake==2.*
@@ -10,8 +10,8 @@ isort==9.*
 coverage==7.*
 
 # typechecking
-pyrefly==1.2.*
-basedpyright==1.39.*
+pyrefly==1.5.*
+basedpyright==1.40.*
 mypy==2.4.*
 typing-extensions==4.*
 pytype==2024.10.11
@@ -22,7 +22,7 @@ bandit[toml]==1.*
 pylint==4.0.*
 flake8==7.3.*
 flake8-builtins==3.0.*
-flake8-bugbear==25.11.29
+flake8-bugbear==26.12.10
 flake8-comprehensions==3.*
 flake8-docstrings==1.*
 flake8-no-pep420==2.*
