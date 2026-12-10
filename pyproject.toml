@@ -99,3 +99,6 @@ enabled-ignores = ["pyre"]
 
 [tool.ty.analysis]
 respect-type-ignore-comments = false
+
+[tool.ty.rules]
+all = "error"
