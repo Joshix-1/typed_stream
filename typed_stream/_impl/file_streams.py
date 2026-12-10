@@ -48,7 +48,9 @@ class FileStream(_FileStreamBase[str]):
     # This is fine as the super class only writes None to this field
     # and the super class and the property are both private and should
     # not be used by anyone else, so only we should be writing here.
-    _file_iterator: None | LazyFileIteratorStr  # ty: ignore[incompatible-mutable-override]
+    _file_iterator: (  # ty: ignore[incompatible-mutable-override]
+        None | LazyFileIteratorStr
+    )
 
     def __init__(
         self,

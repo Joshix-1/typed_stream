@@ -207,7 +207,8 @@ assert (
     == (..., None) * 5
 )
 assert assert_type(
-    Stream.range(10).conditional_map(is_odd, lambda x: -x), Stream[int]
+    Stream.range(10).conditional_map(is_odd, lambda x: -assert_type(x, int)),
+    Stream[int],
 ).collect() == (
     -1,
     -3,
@@ -433,7 +434,7 @@ assert "1" in Stream([1]).map(str)
 assert "2" not in Stream.range(1, 100, 2).map(str)
 assert "3" not in Stream.range(3).map(str)
 
-assert assert_type("".join(reversed(Stream("abc"))), str) == "cba"
+assert assert_type("".join(reversed(Stream("ab" + chr(99)))), str) == "cba"
 assert tuple(reversed(Stream([1, 2, 3, 4]))) == (4, 3, 2, 1)
 
 assert assert_type(Stream([1, 2, 3]).collect(tuple), tuple[int, ...]) == (
@@ -532,8 +533,28 @@ assert (
     assert_type(Stream.range(6).nwise(2).starmap(int.__mul__).sum(), int) == 40
 )
 assert (
+    assert_type(Stream.range(6).nwise(2).starmap(lambda a, b: a * b).sum(), int)
+    == 40
+)
+assert (
+    assert_type(
+        Stream.range(6)
+        .nwise(2)
+        .starmap(lambda a, b: assert_type(a, int) * assert_type(b, int))
+        .sum(),
+        int,
+    )
+    == 40
+)
+assert (
     assert_type(Stream.range(6).nwise(2).starmap(operator.mul).sum(), Any) == 40
 )
+assert assert_type(
+    Stream([(2, "x"), (3, "y")])
+    .starmap(lambda a, b: assert_type(a, int) * assert_type(b, str))
+    .collect(),
+    StreamableSequence[str],
+) == ("xx", "yyy")
 
 STRING = "pjwa  nsvoidnvifbp  s,cpvmodo nngfibogfmjv in"
 assert (
@@ -573,11 +594,11 @@ assert assert_type(
 ) == {2}
 
 assert assert_type(Stream([1, 2, 3]).max(default=None), None | int) == 3
-assert not assert_type(Stream([1]).limit(0).max(default=None), None | int)
+assert assert_type(Stream([1]).limit(0).max(default=None), None | int) is None
 assert assert_type(Stream([1, 2, 3]).first(default=None), None | int) == 1
-assert not assert_type(Stream([1]).limit(0).first(default=None), None | int)
+assert assert_type(Stream([1]).limit(0).first(default=None), None | int) is None
 assert assert_type(Stream([1, 2, 3]).min(default=None), None | int) == 1
-assert not assert_type(Stream([1]).limit(0).min(default=None), None | int)
+assert assert_type(Stream([1]).limit(0).min(default=None), None | int) is None
 
 NONE: Literal["None"] = "None"
 assert (
