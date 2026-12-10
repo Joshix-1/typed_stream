@@ -206,6 +206,17 @@ assert (
     )
     == (..., None) * 5
 )
+
+assert assert_type(
+    Stream.range(10).conditional_map(is_odd, operator.neg),
+    Stream[int],
+).collect() == (
+    -1,
+    -3,
+    -5,
+    -7,
+    -9,
+)
 assert assert_type(
     Stream.range(10).conditional_map(is_odd, lambda x: -assert_type(x, int)),
     Stream[int],

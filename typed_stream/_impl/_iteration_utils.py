@@ -184,7 +184,7 @@ class IfElseMap(IteratorProxy[Union[U, V], T], Generic[T, U, V]):
 
     _condition: Callable[[T], bool | object]
     _if_fun: Callable[[T], U]
-    _else_fun: Callable[[T], V] | None
+    _else_fun: Callable[[T], V]
 
     __slots__ = ("_condition", "_if_fun", "_else_fun")
 
@@ -193,34 +193,26 @@ class IfElseMap(IteratorProxy[Union[U, V], T], Generic[T, U, V]):
         iterable: Iterable[T],
         condition: Callable[[T], bool | object],
         if_: Callable[[T], U],
-        else_: Callable[[T], V] | None = None,
+        else_: Callable[[T], V],
     ) -> None:
         """Map values depending on a condition.
 
-        Equivalent pairs:
+        Equivalent pair:
         - map(lambda _: (if_(_) if condition(_) else else_(_)), iterable)
         - IfElseMap(iterable, condition, if_, else_)
-
-        - filter(callable, iterable)
-        - IfElseMap(iterable, callable, lambda _: _, None)
         """
         super().__init__(iterable)
         self._condition = condition
-        if if_ is else_ is None:
-            raise ValueError("")
         self._if_fun = if_
         self._else_fun = else_
 
     @override
     def __next__(self: IfElseMap[T, U, V]) -> U | V:
         """Return the next value."""
-        while True:  # pylint: disable=while-used
-            value: T = next(self._iterator)
-            if self._condition(value):
-                return self._if_fun(value)
-            if self._else_fun:
-                return self._else_fun(value)
-            # just return the next element
+        value: T = next(self._iterator)
+        if self._condition(value):
+            return self._if_fun(value)
+        return self._else_fun(value)
 
     @override
     def _get_args(self) -> tuple[object, ...]:

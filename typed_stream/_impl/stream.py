@@ -462,6 +462,21 @@ class Stream(stream_abc.StreamABC[Iterable[T], T], Iterable[T]):
         ) as executor:
             return self._finish(Stream(executor.map(fun, self._data)))
 
+    @typing.overload
+    def conditional_map(
+        self,
+        condition: Callable[[T], object],
+        if_true: Callable[[T], U],
+    ) -> Stream[U]: ...
+
+    @typing.overload
+    def conditional_map(
+        self,
+        condition: Callable[[T], object],
+        if_true: Callable[[T], U],
+        if_false: Callable[[T], V],
+    ) -> Stream[U | V]: ...
+
     def conditional_map(
         self,
         condition: Callable[[T], object],
@@ -475,6 +490,10 @@ class Stream(stream_abc.StreamABC[Iterable[T], T], Iterable[T]):
         >>> Stream("1x2x3x").conditional_map(str.isdigit, int, ord).collect()
         (1, 120, 2, 120, 3, 120)
         """
+        if if_false is None:
+            return self._finish(
+                Stream(map(if_true, filter(condition, self._data)))
+            )
         return self._finish(
             Stream(
                 _iteration_utils.IfElseMap(
