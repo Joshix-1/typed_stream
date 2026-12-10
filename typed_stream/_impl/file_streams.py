@@ -26,7 +26,7 @@ __all__: tuple[Literal["BinaryFileStream"], Literal["FileStream"]] = (
 )
 
 
-class FileStreamBase(Stream[AnyStr]):
+class _FileStreamBase(Stream[AnyStr]):
     """ABC for file streams."""
 
     _file_iterator: None | _LazyFileIteratorABC[AnyStr]
@@ -40,12 +40,15 @@ class FileStreamBase(Stream[AnyStr]):
         self._file_iterator = None
 
 
-class FileStream(FileStreamBase[str]):
+class FileStream(_FileStreamBase[str]):
     """Lazily iterate over a file."""
 
     __slots__ = ()
 
-    _file_iterator: None | LazyFileIteratorStr
+    # This is fine as the super class only writes None to this field
+    # and the super class and the property are both private and should
+    # not be used by anyone else, so only we should be writing here.
+    _file_iterator: None | LazyFileIteratorStr  # ty: ignore[incompatible-mutable-override]
 
     def __init__(
         self,
@@ -91,7 +94,7 @@ class FileStream(FileStreamBase[str]):
         return cls.__module__
 
 
-class BinaryFileStream(FileStreamBase[bytes]):
+class BinaryFileStream(_FileStreamBase[bytes]):
     """Lazily iterate over the lines of a file."""
 
     __slots__ = ()
