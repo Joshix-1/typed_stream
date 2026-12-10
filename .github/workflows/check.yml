@@ -123,6 +123,7 @@ jobs:
           - "3.10"
           - "3.12"
           - "3.14"
+          - "3.15"
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
@@ -148,6 +149,7 @@ jobs:
           - "3.10"
           - "3.12"
           - "3.14"
+          - "3.15"
     if: github.event_name == 'pull_request'
     steps:
       - name: Checkout repository
@@ -174,6 +176,7 @@ jobs:
           - "3.10"
           - "3.12"
           - "3.14"
+          - "3.15"
     if: github.event_name == 'pull_request'
     steps:
       - name: Checkout repository
@@ -200,6 +203,7 @@ jobs:
           - "3.10"
           - "3.12"
           - "3.14"
+          - "3.15"
     if: github.event_name == 'pull_request'
     steps:
       - name: Checkout repository
