@@ -874,6 +874,7 @@ class Stream(stream_abc.StreamABC[Iterable[T], T], Iterable[T]):
         ...
         typed_stream.exceptions.StreamEmptyError
         """
+        # pylint: disable-next=line-too-long
         max_ = max(self._data, default=default, key=key)  # type: ignore[type-var,arg-type]  # ty: ignore[no-matching-overload]
         if isinstance(max_, _DefaultValueType):
             raise exceptions.StreamEmptyError() from None
@@ -924,6 +925,7 @@ class Stream(stream_abc.StreamABC[Iterable[T], T], Iterable[T]):
         ...
         typed_stream.exceptions.StreamEmptyError
         """
+        # pylint: disable-next=line-too-long
         min_ = min(self._data, default=default, key=key)  # type: ignore[type-var,arg-type]  # ty: ignore[no-matching-overload]
         if isinstance(min_, _DefaultValueType):
             raise exceptions.StreamEmptyError() from None
