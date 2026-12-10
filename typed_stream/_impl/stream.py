@@ -13,7 +13,7 @@ import itertools
 import operator
 import sys
 import typing
-from collections.abc import Callable, Iterable, Iterator, Mapping
+from collections.abc import Callable, Iterable, Iterator
 from numbers import Number, Real
 from types import EllipsisType
 
@@ -29,6 +29,7 @@ __all__: tuple[typing.Literal["Stream"]] = ("Stream",)
 
 if typing.TYPE_CHECKING:
     from . import _types, _utils
+
 
 K = typing.TypeVar("K")
 T = typing.TypeVar("T")
@@ -833,13 +834,21 @@ class Stream(stream_abc.StreamABC[Iterable[T], T], Iterable[T]):
 
     @typing.overload
     def max(  # noqa: D102
-        self: Stream[SC], default: K | _DefaultValueType = _DEFAULT_VALUE
+        self: Stream[SC],
+        default: K,
     ) -> SC | K: ...
 
     @typing.overload
     def max(  # noqa: D102
         self,
-        default: K | _DefaultValueType = _DEFAULT_VALUE,
+        *,
+        key: Callable[[T], SC],
+    ) -> T: ...
+
+    @typing.overload
+    def max(  # noqa: D102
+        self,
+        default: K,
         *,
         key: Callable[[T], SC],
     ) -> T | K: ...
@@ -865,7 +874,7 @@ class Stream(stream_abc.StreamABC[Iterable[T], T], Iterable[T]):
         ...
         typed_stream.exceptions.StreamEmptyError
         """
-        max_ = max(self._data, default=default, key=key)  # type: ignore[type-var,arg-type]
+        max_ = max(self._data, default=default, key=key)  # type: ignore[type-var,arg-type]  # ty: ignore[no-matching-overload]
         if isinstance(max_, _DefaultValueType):
             raise exceptions.StreamEmptyError() from None
         return self._finish(max_, close_source=True)
@@ -875,16 +884,24 @@ class Stream(stream_abc.StreamABC[Iterable[T], T], Iterable[T]):
 
     @typing.overload
     def min(  # noqa: D102
-        self: Stream[SC], default: K | _DefaultValueType = _DEFAULT_VALUE
+        self: Stream[SC],
+        default: K,
     ) -> SC | K: ...
 
     @typing.overload
     def min(  # noqa: D102
         self,
-        default: K | _DefaultValueType = _DEFAULT_VALUE,
+        default: K,
         *,
         key: Callable[[T], SC],
     ) -> T | K: ...
+
+    @typing.overload
+    def min(  # noqa: D102
+        self,
+        *,
+        key: Callable[[T], SC],
+    ) -> T: ...
 
     def min(
         self,
@@ -907,7 +924,7 @@ class Stream(stream_abc.StreamABC[Iterable[T], T], Iterable[T]):
         ...
         typed_stream.exceptions.StreamEmptyError
         """
-        min_ = min(self._data, default=default, key=key)  # type: ignore[type-var,arg-type]
+        min_ = min(self._data, default=default, key=key)  # type: ignore[type-var,arg-type]  # ty: ignore[no-matching-overload]
         if isinstance(min_, _DefaultValueType):
             raise exceptions.StreamEmptyError() from None
         return self._finish(min_, close_source=True)
