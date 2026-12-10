@@ -254,7 +254,7 @@ jobs:
         with:
           python-version: "3.10"
       - name: Install requirements
-        run: pip install -r requirements-dev.txt
+        run: grep -E "^(pytype|typing-extensions)==" requirements-dev.txt | xargs pip install
       - name: Run pytype
         run: pytype
 
@@ -272,7 +272,7 @@ jobs:
         with:
           python-version: "3.10"
       - name: Install requirements
-        run: pip install -r requirements-dev.txt
+        run: grep -E "^(flake8|pep8-naming)" requirements-dev.txt | xargs pip install
       - name: Run Flake8
         run: flake8
 
@@ -290,7 +290,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install requirements
-        run: pip install -r requirements-dev.txt
+        run: grep -E "^pylint" requirements-dev.txt | xargs pip install
       - name: Run Pylint
         run: pylint .
 
@@ -308,7 +308,7 @@ jobs:
         with:
           python-version: "3.10"
       - name: Install requirements
-        run: pip install -r requirements-dev.txt
+        run: grep -E "^bandit" requirements-dev.txt | xargs pip install
       - name: Run Bandit
         run: bandit -c pyproject.toml -r typed_stream examples
 
