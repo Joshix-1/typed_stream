@@ -208,6 +208,38 @@ assert (
 )
 
 assert assert_type(
+    Stream.range(10).conditional_map(is_odd, operator.neg, (10).__mul__),
+    Stream[int],
+).collect() == (
+    0,
+    -1,
+    20,
+    -3,
+    40,
+    -5,
+    60,
+    -7,
+    80,
+    -9,
+)
+assert assert_type(
+    Stream.range(10).conditional_map(
+        is_odd, operator.neg, lambda i: i * 10
+    ),
+    Stream[int],
+).collect() == (
+    0,
+    -1,
+    20,
+    -3,
+    40,
+    -5,
+    60,
+    -7,
+    80,
+    -9,
+)
+assert assert_type(
     Stream.range(10).conditional_map(is_odd, operator.neg),
     Stream[int],
 ).collect() == (
@@ -218,7 +250,7 @@ assert assert_type(
     -9,
 )
 assert assert_type(
-    Stream.range(10).conditional_map(is_odd, lambda x: -assert_type(x, int)),
+    Stream.range(10).conditional_map(is_odd, lambda x: -x),
     Stream[int],
 ).collect() == (
     -1,
