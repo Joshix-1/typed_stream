@@ -27,7 +27,7 @@ jobs:
       - name: Setup Python
         uses: actions/setup-python@v7
         with:
-          python-version: "3.10"
+          python-version: "3.11"
       - name: Install requirements
         run: pip install -r requirements-dev.txt
       - name: Run autoflake
@@ -270,7 +270,7 @@ jobs:
       - name: Setup Python
         uses: actions/setup-python@v7
         with:
-          python-version: "3.10"
+          python-version: "3.11"
       - name: Install requirements
         run: |
             grep -E "^(flake8|pep8-naming)" requirements-dev.txt | xargs -d '
