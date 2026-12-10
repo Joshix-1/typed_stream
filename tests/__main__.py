@@ -223,9 +223,7 @@ assert assert_type(
     -9,
 )
 assert assert_type(
-    Stream.range(10).conditional_map(
-        is_odd, operator.neg, lambda i: i * 10
-    ),
+    Stream.range(10).conditional_map(is_odd, operator.neg, lambda i: i * 10),
     Stream[int],
 ).collect() == (
     0,
