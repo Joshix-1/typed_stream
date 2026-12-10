@@ -60,19 +60,21 @@ class StreamableSequence(tuple[T, ...], Streamable[T]):
         """Add another StreamableSequence to this."""
         if (result := super().__add__(other)) is NotImplemented:
             return NotImplemented
-        if isinstance(result, StreamableSequence):
-            return result
         return StreamableSequence(result)
 
     @override
     def __mul__(self, other: SupportsIndex, /) -> StreamableSequence[T]:
         """Repeat self."""
-        return StreamableSequence(super().__mul__(other))
+        if (result := super().__mul__(other)) is NotImplemented:
+            return NotImplemented
+        return StreamableSequence(result)
 
     @override
     def __rmul__(self, other: SupportsIndex, /) -> StreamableSequence[T]:
         """Repeat self."""
-        return StreamableSequence(super().__rmul__(other))
+        if (result := super().__rmul__(other)) is NotImplemented:
+            return NotImplemented
+        return StreamableSequence(result)
 
     @overload
     def __getitem__(self, item: SupportsIndex, /) -> T:
