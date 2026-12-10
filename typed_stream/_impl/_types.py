@@ -87,10 +87,10 @@ class SupportsAdd(Protocol):
 class SupportsAverage(Protocol[T_co]):
     """A type that supports calculating an average if in an Iterable."""
 
-    def __add__(self, other: Self) -> Self:
+    def __add__(self, other: Self, /) -> Self:
         """Add another instance of the same type to self."""
 
-    def __truediv__(self, other: int) -> T_co:
+    def __truediv__(self, other: int, /) -> T_co:
         """Divide by an int."""
 
 
