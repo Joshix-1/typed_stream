@@ -7,7 +7,7 @@
 from __future__ import annotations
 
 from types import EllipsisType
-from typing import AnyStr, Literal
+from typing import Literal
 
 from ._lazy_file_iterators import (
     LazyFileIteratorBytes,
@@ -17,7 +17,7 @@ from ._lazy_file_iterators import (
     _LazyFileIteratorABC,
 )
 from ._types import PathLikeType
-from ._typing import override
+from ._typing import AnyStr, override
 from .stream import Stream
 
 __all__: tuple[Literal["BinaryFileStream"], Literal["FileStream"]] = (

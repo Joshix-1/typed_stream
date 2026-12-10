@@ -10,10 +10,10 @@ import abc
 import contextlib
 from abc import abstractmethod
 from collections.abc import Iterator
-from typing import IO, AnyStr, Generic
+from typing import IO, Generic
 
 from ._types import Closeable, PathLikeType, PrettyRepr
-from ._typing import Self, override
+from ._typing import AnyStr, Self, override
 
 __all__ = (
     "LazyFileIteratorBytes",

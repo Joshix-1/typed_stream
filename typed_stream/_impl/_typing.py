@@ -26,6 +26,12 @@ if typing.TYPE_CHECKING:  # noqa: C901  # pragma: no cover
         from typing_extensions import override
     else:
         from typing import override
+
+    if sys.version_info < (3, 18):
+        from typing import AnyStr
+    else:
+        AnyStr = TypeVar("AnyStr", str, bytes)
+
 else:
 
     def return_arg(arg: object, *_) -> object:
@@ -37,6 +43,7 @@ else:
         raise AssertionError(f"{arg} was not never")
 
     # pylint: disable=invalid-name
+    AnyStr = getattr(typing, "AnyStr", ...)
     Self = getattr(typing, "Self", ...)
     TypeVarTuple = getattr(typing, "TypeVarTuple", return_arg)
     Unpack = getattr(typing, "Unpack", ...)
@@ -45,10 +52,11 @@ else:
     assert_never = getattr(typing, "assert_never", assert_never)
 
 __all__ = (
+    "AnyStr",
     "Self",
     "TypeVarTuple",
     "Unpack",
-    "override",
-    "assert_type",
     "assert_never",
+    "assert_type",
+    "override",
 )
