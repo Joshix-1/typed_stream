@@ -213,7 +213,7 @@ To pass it as argument to Stream.collect use 'builtins.sum'.
                         f"{type_name} object has no attribute {action!r}. "
                         f"To pass it as argument to {meth_name} {use} {fix!r}."
                     )
-            method = getattr(stream, action)
+            method = getattr(stream, action)  # ty: ignore[unsound-assignment]
             code.append(f".{action}(")
         else:
             if not method:
