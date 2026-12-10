@@ -1,6 +1,6 @@
 [build-system]
 build-backend = "flit_core.buildapi"
-requires = ["flit_core >=4.0.2,<5"]
+requires = ["flit_core >=4.2.0,<5"]
 
 [project]
 name = "typed_stream"
