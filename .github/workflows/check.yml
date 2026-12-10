@@ -139,6 +139,9 @@ jobs:
   ty-skipping-tests:
     name: ty (without tests)
     runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
