@@ -136,6 +136,29 @@ jobs:
       - name: Run mypy
         run: mypy --python-version  ${{ matrix.python-version }}
 
+  ty-skipping-tests:
+    name: ty (without tests)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+      - name: Setup Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install requirements
+        run: grep -E "^(ty|typing-extensions)==" requirements-dev.txt | xargs pip install
+      - name: Run ty
+        run: |
+          set -xeu
+          for version in 3.10 3.11 3.12 3.13 3.14 3.15
+          do
+            ty check --python-version $version typed_stream examples
+          done
+
   ty:
     name: ty
     runs-on: ubuntu-latest
