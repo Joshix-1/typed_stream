@@ -12,7 +12,7 @@ coverage==7.*
 # typechecking
 pyrefly==1.5.*
 basedpyright==1.40.*
-mypy==2.4.*
+mypy==2.5.*
 typing-extensions==4.*
 pytype==2024.10.11
 ty==1.4.0
